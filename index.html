@@ -77,10 +77,10 @@ function downloadPdf(){
   const btn=document.querySelector('#done .submit');
   btn.disabled=true;btn.innerHTML='<span class="spin"></span>PDF তৈরি হচ্ছে…';
   const el=document.createElement('div');
-  el.style.cssText='position:fixed;left:0;top:0;z-index:9999;width:794px;background:#fff;padding:24px;box-sizing:border-box;font-family:\'Adorsho Lipi\',serif;color:#000';
+  el.style.cssText='position:absolute;left:0;top:0;z-index:9999;width:794px;background:#fff;padding:24px;box-sizing:border-box;font-family:\'Adorsho Lipi\',serif;color:#000';
   el.innerHTML=receiptCopy(lastData,'Office Copy')+'<div style="border-top:2px dashed #666;margin:18px -24px"></div>'+receiptCopy(lastData,'Student Copy');
   document.body.appendChild(el);
-  html2pdf().set({filename:'ID-Form-Receipt.pdf',margin:5,image:{type:'jpeg',quality:0.98},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(el).save()
+  html2pdf().set({filename:'ID-Form-Receipt.pdf',margin:5,image:{type:'jpeg',quality:0.98},html2canvas:{scale:1.5,useCORS:true,windowWidth:794,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(el).save()
   .then(()=>{el.remove();btn.disabled=false;btn.textContent='⬇ PDF রিসিট ডাউনলোড করুন';})
   .catch(()=>{el.remove();btn.disabled=false;btn.textContent='⬇ PDF রিসিট ডাউনলোড করুন';alert('PDF তৈরি হয়নি। ইমেইলে পাঠানো রিসিটটি ব্যবহার করুন।');});
 }
