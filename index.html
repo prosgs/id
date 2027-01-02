@@ -75,9 +75,9 @@ function receiptCopy(d,label){
 }
 function downloadPdf(){
   const w=window.open('','_blank');
-  const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>ID Form Receipt</title><style>@page{size:A4;margin:8mm}body{font-family:\'Adorsho Lipi\',serif;color:#000;margin:0}</style></head><body>'
+  const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>ID Form Receipt</title><style>@import url(https://fonts.maateen.me/adorsho-lipi/font.css);@page{size:A4;margin:8mm}body{font-family:\'AdorshoLipi\',\'Adorsho Lipi\',serif;color:#000;margin:0}</style></head><body>'
     +receiptCopy(lastData,'Office Copy')+'<div style="border-top:2px dashed #666;margin:18px 0"></div>'+receiptCopy(lastData,'Student Copy')
-    +'<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>';
+    +'<script>window.onload=function(){document.fonts.ready.then(function(){setTimeout(function(){window.print()},300)})}<\/script></body></html>';
   w.document.write(html);w.document.close();
 }
 </script>
