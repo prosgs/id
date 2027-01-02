@@ -345,14 +345,13 @@ function submitDemo(){
     const data={nameBn:val("nameBn"),nameEn:val("nameEn"),cls:val("cls"),section:val("section"),
       group:val("group"),roll:val("roll"),year:val("year"),dob:val("dob"),blood:val("blood"),
       guardian:val("guardian"),mobile:val("mobile"),email:val("email"),photo:r.result,clientId:clientId};
-    lastData=data;lastPhoto=r.result;data.formNo=new Date().toLocaleString("en-GB");fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(data)})
-    .then(()=>{
+    lastData=data;lastPhoto=r.result;data.formNo=new Date().toLocaleString("en-GB");fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(data),keepalive:true}).catch(()=>{});
+    (()=>{
       $("step3").classList.add("hidden");
       $("done").classList.remove("hidden");
       [1,2,3].forEach(i=>$("dot"+i).className="step-dot done");
       window.scrollTo({top:0,behavior:"smooth"});
-    })
-    .catch(()=>{btn.disabled=false;btn.textContent="জমা দিন";alert("ইন্টারনেট সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।");});
+    })();
   };
   img.src=URL.createObjectURL($("photo").files[0]);
 }
